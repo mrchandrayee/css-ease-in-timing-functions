@@ -1,0 +1,25 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:Arial,Helvetica,sans-serif;background:#080d18;color:#e9f0fa}
+html,body{margin:0;min-height:100%;background:#080d18}
+body{min-height:100vh;display:flex;justify-content:center;padding:22px 12px}
+.shell{width:min(100%,540px);border:2px solid #b86a32;background:#0d1525;padding:12px 9px 16px;align-self:flex-start}
+h1{text-align:center;font-size:clamp(17px,4.4vw,24px);margin:0 0 14px;color:#f4f7fc;font-weight:750}
+.cards{display:grid;gap:10px}
+.card{background:#1a2537;border-radius:14px;padding:12px 11px 13px;box-shadow:0 3px 8px #0003}
+.card h2{margin:0 0 9px;text-align:center;color:#38b7f4;font-size:14px;font-weight:700}
+.track{height:78px;position:relative;display:flex;align-items:center;overflow:hidden;border:1px solid #263449;border-radius:10px;background:#0c1524;padding:0 13px}
+.ball{display:block;width:16px;height:16px;flex:0 0 16px;border-radius:50%;animation:travel 2.4s infinite alternate;will-change:transform}
+@keyframes travel{from{transform:translateX(0)}to{transform:translateX(min(64vw,410px))}}
+.cyan{background:#08b3d3;box-shadow:0 0 12px #08b3d366}
+.green{background:#20c65b;box-shadow:0 0 12px #20c65b55}
+.orange{background:#ff6b19;box-shadow:0 0 12px #ff6b1955}
+.purple{background:#9c45ee;box-shadow:0 0 12px #9c45ee55}
+.red{background:#f13d45;box-shadow:0 0 12px #f13d4555}
+.linear{animation-timing-function:linear}
+.ease-in{animation-timing-function:ease-in}
+.ease-out{animation-timing-function:ease-out}
+.ease-in-out{animation-timing-function:ease-in-out}
+.bouncy{animation-timing-function:cubic-bezier(.68,-.6,.32,1.6)}
+.card code{display:block;margin-top:10px;padding:9px 10px;border-radius:7px;background:#030609;color:#91cbb1;font:10px/1.35 "SFMono-Regular",Consolas,monospace;overflow-wrap:anywhere}
+@media(min-width:700px){.shell{width:min(100%,680px);padding:18px}.cards{grid-template-columns:1fr 1fr}.card:last-child{grid-column:1/-1}.track{height:95px}.ball{width:20px;height:20px;flex-basis:20px}}
+@media(prefers-reduced-motion:reduce){.ball{animation:none;transform:translateX(40%)}}
